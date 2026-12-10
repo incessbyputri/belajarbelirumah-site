@@ -89,7 +89,7 @@
   }
 
   function populateDates() {
-    if (!dateEl) return;
+    if (!dateEl || !config) return;
     dateEl.innerHTML = '';
     const { today } = getMytParts();
     const startBase = config.firstDay && config.firstDay > today ? config.firstDay : today;
@@ -109,6 +109,10 @@
     if (!dateEl || !slotsEl || !slotMsgEl) return;
     selectedSlot = '';
     slotsEl.innerHTML = '';
+    if (!config) {
+      slotMsgEl.textContent = 'Loading free slots...';
+      return;
+    }
     const chosenDate = dateEl.value;
     const booked = (config.bookedSlots && config.bookedSlots[chosenDate]) || [];
     const { nowMs } = getMytParts();
